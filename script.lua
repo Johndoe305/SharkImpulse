@@ -1,4 +1,4 @@
---// Shark Impulse | SHARK BITE SCRIPT
+--// Shark Impulse | SHARK BITE SCRIPT 
 local Players = game:GetService("Players")
 local CoreGui = game:GetService("CoreGui")
 local Workspace = game:GetService("Workspace")
@@ -17,9 +17,6 @@ local CONFIG = {
     STEP = 50,
 }
 
---// ============================================
--- ESTADO
---// ============================================
 local ativo = true
 local forcaAtual = CONFIG.FORCE_DEFAULT
 
@@ -75,7 +72,7 @@ local function aplicarVelocity()
         end
     end
 
-    print(string.format("[Shark] ⚡ %d parts (%.0f, %.0f, %.0f) | força: %d", count, velocity.X, velocity.Y, velocity.Z, forcaAtual))
+    print(string.format("[Shark] ⚡ %d parts | força: %d", count, forcaAtual))
 end
 
 --// ============================================
@@ -86,9 +83,10 @@ screenGui.Name = "SharkImpulseGui"
 screenGui.Parent = CoreGui
 screenGui.ResetOnSpawn = false
 
+-- 🔑 Frame MENOR (200x145)
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 220, 0, 180)
-frame.Position = UDim2.new(0, 20, 0.5, -90)
+frame.Size = UDim2.new(0, 200, 0, 145)
+frame.Position = UDim2.new(0, 20, 0.5, -72)
 frame.BackgroundColor3 = Color3.fromRGB(28, 28, 36)
 frame.BorderSizePixel = 0
 frame.Active = true
@@ -100,60 +98,61 @@ Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 10)
 -- TÍTULO
 -- ============================================
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 30)
+title.Size = UDim2.new(1, 0, 0, 24)
+title.Position = UDim2.new(0, 0, 0, 4)
 title.BackgroundTransparency = 1
 title.TextColor3 = Color3.fromRGB(255, 255, 255)
 title.Text = "⚡ Shark Impulse"
 title.Font = Enum.Font.GothamBold
-title.TextSize = 14
+title.TextSize = 13
 title.Parent = frame
 
 -- ============================================
--- LABEL FORÇA
+-- LABEL STRENGTH + TEXTBOX (JUNTOS)
 -- ============================================
-local forcaLabel = Instance.new("TextLabel")
-forcaLabel.Size = UDim2.new(1, 0, 0, 22)
-forcaLabel.Position = UDim2.new(0, 0, 0, 34)
-forcaLabel.BackgroundTransparency = 1
-forcaLabel.Text = "━━━  STRENGTH  ━━━"
-forcaLabel.Font = Enum.Font.GothamBold
-forcaLabel.TextSize = 12
-forcaLabel.TextColor3 = Color3.fromRGB(255, 200, 100)
-forcaLabel.Parent = frame
+local strengthLabel = Instance.new("TextLabel")
+strengthLabel.Size = UDim2.new(0, 70, 0, 20)
+strengthLabel.Position = UDim2.new(0, 50, 0, 30)
+strengthLabel.BackgroundTransparency = 1
+strengthLabel.Text = "━━━ STRENGTH ━━━"
+strengthLabel.Font = Enum.Font.GothamBold
+strengthLabel.TextSize = 10
+strengthLabel.TextColor3 = Color3.fromRGB(255, 200, 100)
+strengthLabel.TextXAlignment = Enum.TextXAlignment.Left
+strengthLabel.Parent = frame
 
 -- ============================================
 -- BOTÃO -
 -- ============================================
 local btnMinus = Instance.new("TextButton")
-btnMinus.Size = UDim2.new(0, 48, 0, 44)
-btnMinus.Position = UDim2.new(0, 10, 0, 60)
+btnMinus.Size = UDim2.new(0, 34, 0, 34)
+btnMinus.Position = UDim2.new(0, 8, 0, 52)
 btnMinus.Text = "-"
 btnMinus.Font = Enum.Font.GothamBold
-btnMinus.TextSize = 26
+btnMinus.TextSize = 22
 btnMinus.BackgroundColor3 = Color3.fromRGB(200, 70, 70)
 btnMinus.TextColor3 = Color3.fromRGB(255, 255, 255)
 btnMinus.BorderSizePixel = 0
 btnMinus.AutoButtonColor = false
 btnMinus.Parent = frame
-Instance.new("UICorner", btnMinus).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", btnMinus).CornerRadius = UDim.new(0, 6)
 
 -- ============================================
 -- TEXTBOX FORÇA
 -- ============================================
 local sizeBox = Instance.new("TextBox")
-sizeBox.Size = UDim2.new(0, 90, 0, 44)
-sizeBox.Position = UDim2.new(0, 65, 0, 60)
-sizeBox.BackgroundColor3 = Color3.fromRGB(239, 255, 122)
+sizeBox.Size = UDim2.new(0, 86, 0, 34)
+sizeBox.Position = UDim2.new(0, 53, 0, 52)
+sizeBox.BackgroundColor3 = Color3.fromRGB(253, 144, 21)
 sizeBox.Text = tostring(CONFIG.FORCE_DEFAULT)
 sizeBox.Font = Enum.Font.GothamBold
-sizeBox.TextSize = 22
+sizeBox.TextSize = 18
 sizeBox.TextColor3 = Color3.fromRGB(0, 0, 0)
 sizeBox.BorderSizePixel = 0
 sizeBox.ClearTextOnFocus = false
 sizeBox.Parent = frame
-Instance.new("UICorner", sizeBox).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", sizeBox).CornerRadius = UDim.new(0, 6)
 
--- 🔑 TRAVA (FocusLost)
 local function commitForca()
     local num = tonumber(sizeBox.Text)
     if not num then
@@ -174,33 +173,33 @@ sizeBox.FocusLost:Connect(commitForca)
 -- BOTÃO +
 -- ============================================
 local btnPlus = Instance.new("TextButton")
-btnPlus.Size = UDim2.new(0, 48, 0, 44)
-btnPlus.Position = UDim2.new(0, 162, 0, 60)
+btnPlus.Size = UDim2.new(0, 34, 0, 34)
+btnPlus.Position = UDim2.new(0, 150, 0, 52)
 btnPlus.Text = "+"
 btnPlus.Font = Enum.Font.GothamBold
-btnPlus.TextSize = 26
+btnPlus.TextSize = 22
 btnPlus.BackgroundColor3 = Color3.fromRGB(60, 180, 90)
 btnPlus.TextColor3 = Color3.fromRGB(255, 255, 255)
 btnPlus.BorderSizePixel = 0
 btnPlus.AutoButtonColor = false
 btnPlus.Parent = frame
-Instance.new("UICorner", btnPlus).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", btnPlus).CornerRadius = UDim.new(0, 6)
 
 -- ============================================
--- BOTÃO APLICAR
+-- BOTÃO APPLY
 -- ============================================
 local applyBtn = Instance.new("TextButton")
-applyBtn.Size = UDim2.new(1, -20, 0, 40)
-applyBtn.Position = UDim2.new(0, 10, 0, 112)
+applyBtn.Size = UDim2.new(1, -16, 0, 32)
+applyBtn.Position = UDim2.new(0, 8, 0, 96)
 applyBtn.BackgroundColor3 = Color3.fromRGB(220, 120, 0)
 applyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 applyBtn.Text = "APPLY"
 applyBtn.Font = Enum.Font.GothamBold
-applyBtn.TextSize = 13
+applyBtn.TextSize = 12
 applyBtn.BorderSizePixel = 0
 applyBtn.AutoButtonColor = false
 applyBtn.Parent = frame
-Instance.new("UICorner", applyBtn).CornerRadius = UDim.new(0, 8)
+Instance.new("UICorner", applyBtn).CornerRadius = UDim.new(0, 6)
 
 -- ============================================
 -- HOVER (botão aplicar)
@@ -252,15 +251,4 @@ applyBtn.MouseButton1Click:Connect(function()
     aplicarVelocity()
 end)
 
--- ============================================
--- TOGGLE Z (sem label)
--- ============================================
-UserInputService.InputBegan:Connect(function(input, gameProcessed)
-    if gameProcessed then return end
-    if input.KeyCode == Enum.KeyCode.Z then
-        ativo = not ativo
-        applyBtn.Text = ativo and "⚡ APPLY" or "❌ DISABLE (Z)"
-    end
-end)
-
-print("???????????????????????!?")
+print("????????????????")
